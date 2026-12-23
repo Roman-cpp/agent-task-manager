@@ -9,7 +9,7 @@ export default function Home() {
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const router = useRouter()
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,7 +19,7 @@ export default function Home() {
     try {
       await analyzeText(text);
       setText('');
-      router.push(`/meetings`)
+      router.push(`/meetings`);
     } finally {
       setLoading(false);
     }

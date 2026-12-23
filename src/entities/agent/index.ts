@@ -1,1 +1,1 @@
-export { analyzeText } from "./api/analyze-text"
+export { analyzeText } from './api/analyze-text';

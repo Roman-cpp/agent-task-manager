@@ -1,1 +1,1 @@
-export { ConfirmDelete } from "./confirm-delete";
+export { ConfirmDelete } from './confirm-delete';

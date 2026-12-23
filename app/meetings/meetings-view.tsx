@@ -5,6 +5,7 @@ import { ArrowDownToLine, ChevronDown } from '@gravity-ui/icons';
 import { Button, Card, Icon, Loader, Text } from '@gravity-ui/uikit';
 import { deleteMeeting, deleteTask, getMeetingTasks, Meeting, Task } from '@/src/entities/meeting';
 import { ConfirmDelete } from '@/src/shared/ui-kit';
+import { useRouter } from 'next/navigation';
 
 function downloadMeeting(title: string, tasks: Task[]) {
   // переносы строк внутри текста ломают разметку заголовка и списка
@@ -31,6 +32,7 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState(false);
   const panelId = useId();
+  const router = useRouter();
 
   async function exportMeeting() {
     setExporting(true);
@@ -58,6 +60,11 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
   function toggle() {
     setOpen(!open);
     if (!open) loadTasks();
+  }
+
+  function onClickdeleteMeeting() {
+    deleteMeeting(meeting.id);
+    router.push(`/meetings`);
   }
 
   return (
@@ -97,7 +104,7 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
 
         <ConfirmDelete
           title={`Удалить встречу «${meeting.talk}» и все её задачи?`}
-          onConfirm={() => deleteMeeting(meeting.id)}
+          onConfirm={() => onClickdeleteMeeting(meeting.id)}
         />
       </div>
 
