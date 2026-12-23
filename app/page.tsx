@@ -3,10 +3,13 @@
 import { useState } from 'react';
 import { Button, Card, Text, TextArea } from '@gravity-ui/uikit';
 import { analyzeText } from '@/src/entities/agent';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,8 +17,9 @@ export default function Home() {
 
     setLoading(true);
     try {
-      const res = await analyzeText(text);
-      setText(res);
+      await analyzeText(text);
+      setText('');
+      router.push(`/meetings`)
     } finally {
       setLoading(false);
     }

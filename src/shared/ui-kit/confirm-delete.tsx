@@ -37,7 +37,7 @@ export function ConfirmDelete({
       <Button view="flat-danger" onClick={() => setOpen(true)}>
         Удалить
       </Button>
-      <Dialog open={open} onClose={close}>
+      <Dialog open={open} onOpenChange={close}>
         <Dialog.Header caption="Подтверждение" />
         <Dialog.Body>
           <Text>{title}</Text>
