@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agent Task Manager
 
-## Getting Started
+Приложение помогает разбирать текстовые расшифровки рабочих встреч: отправляет текст в Claude, получает краткий итог встречи и список задач, сохраняет их в локальную базу SQLite и показывает на странице «Встречи». Встречи можно раскрывать, удалять, а также экспортировать вместе с задачами в Markdown.
 
-First, run the development server:
+Стек: Next.js 16 (App Router), React 19, Prisma 7 (SQLite), Bun, Gravity UI, Anthropic SDK.
+
+## Требования
+
+- [Bun](https://bun.sh) 1.3+ (проект использует `bun@1.3.14` как package manager)
+- Node.js актуальной LTS-версии (нужен для Prisma CLI и Next.js)
+- Git
+
+## Установка и запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <URL_РЕПОЗИТОРИЯ>
+cd <ПАПКА_ПРОЕКТА>
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Переменные окружения
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Создайте файл `.env` в корне проекта (в репозитории есть шаблон `.env.exemple` — обратите внимание на опечатку в имени файла):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.exemple .env
+```
 
-## Learn More
+```env
+DATABASE_URL="file:./dev.db"
+API_KEY_AGENT=""
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Переменная | Назначение |
+| --- | --- |
+| `DATABASE_URL` | Путь к файлу SQLite. В Prisma 7 с `prisma7.config.ts` относительный путь считается от корня проекта. Отдельный сервер БД не нужен: файл создаётся при применении миграций. |
+| `API_KEY_AGENT` | API-ключ для Anthropic SDK. Используется только на сервере (server action). |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`API_KEY_AGENT` нужен для работы анализа текста. Ключ берётся в API-провайдере, настроенном под `baseURL`, указанный в `src/entities/agent/api/analyze-text.ts` (сейчас там прокси-адрес; для прямого Anthropic API замените `baseURL` на стандартный). API оплачивается отдельно от подписки Claude, поэтому на балансе должны быть средства.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Не коммитьте `.env` и файл базы — они уже добавлены в `.gitignore`. Не добавляйте к имени ключа префикс `NEXT_PUBLIC_`, иначе он может попасть в браузер.
 
-## Deploy on Vercel
+### Миграции и Prisma Client
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bunx prisma migrate dev   # применить миграции и создать dev.db
+bunx prisma generate      # сгенерировать Prisma Client в src/generated/prisma
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Клиент Prisma генерируется в `src/generated/prisma`, поэтому после клонирования и изменения `prisma/schema.prisma` нужно выполнить `bunx prisma generate`.
+
+### Запуск
+
+```bash
+bun run dev
+```
+
+Приложение откроется на http://localhost:3000.
+
+Остальные скрипты:
+
+```bash
+bun run build       # production-сборка
+bun run start       # запуск production-сборки
+bun run lint        # ESLint
+bun run format      # Prettier
+```
+
+## Технические решения
+
+- **Next.js App Router + Server Actions.** Страница `/meetings` — серверный компонент: данные читаются через `getMeetings()` после `await connection()` под `Suspense`, то есть запрос к БД выполняется на каждый запрос, а не при сборке. Мутации (анализ текста, удаление встречи и задачи) вынесены в server actions в `src/entities/*/api`.
+- **Prisma 7 с driver adapter `better-sqlite3`.** Новый генератор `prisma-client` кладёт клиент в `src/generated/prisma` (папка в `.gitignore`), а подключение к SQLite идёт через `@prisma/adapter-better-sqlite3`. Конфигурация лежит в `prisma7.config.ts`, `dotenv` загружает `.env` для Prisma CLI. В dev-режиме экземпляр `PrismaClient` кешируется в `globalThis`, чтобы не плодить соединения при hot reload.
+- **Bun** выбран как package manager и раннер (`packageManager`, `bun.lock`); `better-sqlite3` указан в `trustedDependencies`, чтобы нативный модуль корректно собирался.
+- **Gravity UI + Tailwind CSS 4** для интерфейса и темы. Компоненты интерфейса (`Dialog`, `Button`, `Card`, `Text`, `Loader`) и локальный `ConfirmDelete` переиспользуются в разных частях приложения.
+- **Структура по сущностям (FSD-подобная):** `src/entities` (модели и server actions), `src/widgets` (шапка), `src/shared` (Prisma-клиент и UI-кит), `app` (маршруты и layout).
+- **Работа с моделью.** В `analyzeText` промпт просит строго валидный JSON с полями `talk` и `tasks`, модель — `claude-haiku-5-5`. Ответ парсится через `JSON.parse`, после чего встреча и задачи сохраняются одним вложенным `prisma.meeting.create({ data: { talk, tasks: { create } } })`.
+- **Удаление.** Встреча удаляется вместе с задачами явной транзакцией (`$transaction`), потому что внешний ключ в схеме задан с `ON DELETE RESTRICT`. Экспорт в Markdown формируется на клиенте из свежих задач, полученных через server action.
+
+## Ограничения текущей версии
+
+- Нет аутентификации и разграничения доступа — любой пользователь видит и может удалить все встречи.
+- SQLite и один файл БД подходят для локального запуска, но не для многопользовательской или горизонтально масштабируемой работы.
+- Нет обработки ошибок разбора ответа модели: если Claude вернёт невалидный JSON или запрос упадёт (лимиты, сеть, неверный ключ), server action выбросит исключение, а пользователь на главной странице не увидит понятного сообщения об ошибке.
+- `baseURL` и имя модели жёстко зашиты в коде, а не вынесены в переменные окружения.
+- Нет валидации длины входного текста, ограничения частоты запросов и ретраев при ошибках API.
+- Задачи нельзя редактировать или отмечать выполненными — только удалять; встречу нельзя переименовать.
+- Нет пагинации, поиска и сортировки списка встреч; при большом количестве записей страница будет грузить всё сразу.
+- Удаление встречи на клиенте (`onClickdeleteMeeting`) не ожидает завершения server action и не обрабатывает ошибку; клиентский список задач при этом не всегда сразу синхронизируется с сервером.
+
+## Что можно улучшить
+
+- Валидировать ответ модели (например, через Zod или JSON Schema) и добавить ретраи/понятные ошибки в UI при сбоях API.
+- Настроить авторизацию и привязку встреч к пользователю; перейти на PostgreSQL (и `prisma migrate deploy` в production).
+- Добавить редактирование задач, статусы выполнения, поиск и пагинацию.
