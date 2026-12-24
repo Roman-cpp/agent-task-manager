@@ -62,8 +62,8 @@ function MeetingCard({ meeting }: { meeting: Meeting }) {
     if (!open) loadTasks();
   }
 
-  function onClickdeleteMeeting() {
-    deleteMeeting(meeting.id);
+  async function onClickdeleteMeeting(meetingId: number) {
+    deleteMeeting(meetingId);
     router.push(`/meetings`);
   }
 

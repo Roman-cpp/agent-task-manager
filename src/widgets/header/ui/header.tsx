@@ -14,7 +14,7 @@ export function Header() {
 
   return (
     <header className="border-b border-[var(--g-color-line-generic)]">
-      <Flex as="nav" gap={6} justifyContent="center" className="p-4">
+      <Flex as="nav" gap="spacing-2" justifyContent="center" className="p-4">
         {links.map(({ href, label }) => {
           const active = pathname === href;
 

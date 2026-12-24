@@ -70,7 +70,7 @@ ${description}
   }
   const result = JSON.parse(meeting);
 
-  const tasks = result.tasks.map((title) => ({ description: title }));
+  const tasks = result.tasks.map((title: string) => ({ description: title }));
 
   await prisma.meeting.create({
     data: {

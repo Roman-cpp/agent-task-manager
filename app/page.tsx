@@ -5,6 +5,7 @@ import { Button, Card, Text, TextArea } from '@gravity-ui/uikit';
 import { analyzeText } from '@/src/entities/agent';
 import { useRouter } from 'next/navigation';
 
+
 export default function Home() {
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -42,7 +43,7 @@ export default function Home() {
           />
 
           <Button type="submit" view="action" size="l" loading={loading} disabled={!text.trim()}>
-            Отправить
+            анализ
           </Button>
         </form>
       </Card>
