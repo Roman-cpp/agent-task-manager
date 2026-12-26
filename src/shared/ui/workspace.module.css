@@ -1,0 +1,48 @@
+.workspace {
+  width: min(860px, 92%);
+  margin: auto;
+  padding: clamp(24px, 5vh, 68px) 0;
+}
+
+.workspace h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.13;
+  letter-spacing: -0.038em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workspace p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 38px #123c3010,
+    0 2px 6px #123c3006;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 12px;
+  padding: 15px 22px;
+  font-size: 15px;
+  line-height: 20px;
+  justify-content: center;
+}
+
+.primary:hover {
+  background: #004e41;
+}

@@ -1,0 +1,135 @@
+.editorHead > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.editorHead button:hover {
+  background: #e2f6ee;
+  color: var(--accent);
+}
+
+.editorHead,
+.editorFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.editorHead {
+  border-bottom: 1px solid var(--line);
+}
+
+.editorHead label {
+  min-height: 40px;
+  font-size: 17px;
+}
+
+.editorHead svg,
+.editorHead button {
+  color: var(--accent);
+}
+
+.editorHead button {
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--hover);
+}
+
+.editor button {
+  cursor: pointer;
+}
+
+.editor textarea {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 36svh, 440px);
+  min-height: 160px;
+  resize: vertical;
+  padding: 20px 24px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  color: inherit;
+}
+
+.editor textarea::placeholder {
+  color: #617670;
+}
+
+.editor textarea:focus {
+  outline: 2px solid #65b69f;
+  outline-offset: -2px;
+}
+
+.editorFoot {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  padding-block: 16px;
+  background: #f9fcfb;
+  border-radius: 0 0 20px 20px;
+}
+
+.editor:focus-within {
+  border-color: #86bbae;
+}
+
+.editorHead button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.shortcut {
+  margin-left: auto;
+  margin-right: 16px;
+  font-size: 13px;
+}
+.editorFoot button:disabled {
+  cursor: not-allowed;
+  background: #53766e;
+}
+
+.editor p[role='alert'] {
+  color: #aa3024;
+  padding: 0 24px 16px;
+}
+@media (max-width: 740px) {
+  .editorHead button {
+    font-size: 13px;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+
+  .editorHead label {
+    font-size: 15px;
+    gap: 5px;
+  }
+
+  .editorHead,
+  .editorFoot,
+  .editor textarea {
+    padding: 16px;
+  }
+
+  .editorHead {
+    padding-block: 9px;
+  }
+  .shortcut {
+    display: none;
+  }
+
+  .editorFoot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .editorHead svg {
+    display: none;
+  }
+}

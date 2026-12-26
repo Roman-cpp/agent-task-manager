@@ -1,0 +1,16 @@
+.historyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 740px) {
+  .historyHead {
+    margin-bottom: 20px;
+  }
+  .historyHead a {
+    padding: 11px;
+    font-size: 13px;
+  }
+}

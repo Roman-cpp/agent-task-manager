@@ -1,0 +1,44 @@
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.icon,
+.remove {
+  width: 42px;
+  padding: 0;
+  color: var(--accent);
+}
+.outline {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.icon:hover,
+.outline:hover {
+  background: var(--hover);
+}
+.remove {
+  color: var(--muted);
+}
+.remove:hover {
+  color: var(--danger);
+  background: #fff0ee;
+}
+.danger {
+  color: white;
+  background: var(--danger);
+}
+.danger:hover {
+  background: #89251f;
+}

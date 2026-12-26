@@ -1,0 +1,6 @@
+.error {
+  color: var(--danger);
+  flex-basis: 100%;
+  padding: 0 16px 12px;
+  order: 1;
+}

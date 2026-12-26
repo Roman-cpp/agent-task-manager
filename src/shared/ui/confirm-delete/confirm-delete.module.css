@@ -1,0 +1,35 @@
+.dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(430px, 92vw);
+  max-height: 90dvh;
+  border-radius: 18px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 20px 70px #112c2733;
+}
+.dialog::backdrop {
+  background: #0b252261;
+}
+.dialog h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.description {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  max-height: 45dvh;
+  overflow: auto;
+  color: var(--muted);
+}
+.error {
+  margin-top: 12px;
+  color: var(--danger);
+}
+.actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

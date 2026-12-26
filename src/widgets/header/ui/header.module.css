@@ -1,0 +1,69 @@
+.topbar {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1040px, 92%);
+  margin: auto;
+  height: 70px;
+}
+
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 6px;
+}
+
+.topbar nav a {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 11px 16px;
+  border-radius: 10px;
+}
+
+.topbar nav a[aria-current],
+.topbar nav a:hover {
+  background: #e2f6ee;
+  color: var(--accent);
+}
+
+@media (max-width: 740px) {
+  .topbar > div {
+    height: 64px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  .topbar nav a {
+    font-size: 13px;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar nav svg {
+    display: none;
+  }
+}

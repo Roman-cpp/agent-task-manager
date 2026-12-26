@@ -1,0 +1,39 @@
+.intro {
+  background: url(/notes.svg) right 6px center / 214px auto no-repeat;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 240px;
+  margin-bottom: 20px;
+}
+@media (max-width: 740px) {
+  .intro {
+    padding: 0;
+    margin-bottom: 18px;
+    min-height: 0;
+    background-size: 108px;
+    background-position: right top;
+  }
+
+  .intro h1 {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    line-height: 1.15;
+    padding-right: 108px;
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .intro p {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .intro h1 {
+    padding-right: 80px;
+  }
+  .intro {
+    background-size: 80px;
+  }
+}
